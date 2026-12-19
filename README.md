@@ -1,7 +1,8 @@
-# Barcode encoders and decoders
+# Barcode Studio
 
-A small Java library for encoding and decoding text-based Code 11, Code 39 Full
-ASCII, and Code 93 barcodes.
+A responsive web app and Java library for creating and decoding Code 11, Code 39
+Full ASCII, and Code 93 barcodes. The web interface previews generated barcodes,
+downloads them as SVG, and supports printing.
 
 ## Supported symbologies
 
@@ -16,20 +17,53 @@ than silently omitted. The generated barcode representation uses `█` for bars
 and spaces for gaps. `Code11.encode` expects the caller to include framing
 asterisks when a framed symbol is required, as shown below.
 
-## Requirements
+## Run the web app
 
-- JDK 11 or newer
-- Maven 3.8 or newer
+- JDK 25 or newer
+- Maven 3.9 or newer
+
+Run the app locally:
+
+```sh
+mvn --batch-mode clean verify
+java -jar target/barcodes-1.0-SNAPSHOT.jar
+```
+
+Open [http://localhost:8080](http://localhost:8080). Set `PORT` to use a
+different port. The `/health` endpoint returns the application health status.
+
+## Run with Docker
+
+Build and start the container:
+
+```sh
+docker compose up --build
+```
+
+Open [http://localhost:8080](http://localhost:8080). To use a different host
+port, set `BARCODE_PORT` (for example, `$env:BARCODE_PORT="9000"` in
+PowerShell). The container runs as a non-root user and exposes port 8080.
+
+To build and run the image directly:
+
+```sh
+docker build -t barcode-studio .
+docker run --rm -p 8080:8080 barcode-studio
+```
+
+The app does not persist submitted text or forward it to third-party services.
+For a public deployment, terminate HTTPS at your hosting platform or reverse
+proxy, and pin the base image digests according to your release process.
 
 ## Build and test
 
-Run the full test suite and package the library:
+Run the full test suite and package the app:
 
 ```sh
 mvn --batch-mode clean verify
 ```
 
-The build is also run by GitHub Actions for pushes and pull requests.
+GitHub Actions runs the build and tests on pushes and pull requests.
 
 ## Usage
 
@@ -67,8 +101,10 @@ branch protection is what enforces the rule on the remote.
 
 ## Project layout
 
-- `src/main/java` — barcode implementations and shared Full ASCII mapping
+- `src/main/java` — web server, barcode implementations, and shared Full ASCII mapping
+- `src/main/resources/static` — responsive web interface
 - `src/test/java` — JUnit tests
+- `Dockerfile` and `docker-compose.yml` — container build and local run configuration
 - `.github/workflows/ci.yml` — continuous integration workflow
 - `.editorconfig` — shared formatting defaults
 - `.githooks/pre-push` — optional local push guard
