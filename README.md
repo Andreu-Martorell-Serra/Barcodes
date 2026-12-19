@@ -18,7 +18,7 @@ asterisks when a framed symbol is required, as shown below.
 
 ## Requirements
 
-- JDK 11 or newer
+- JDK 25 or newer
 - Maven 3.8 or newer
 
 ## Build and test
