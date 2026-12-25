@@ -4,6 +4,11 @@ A responsive web app and Java library for creating and decoding Code 11, Code 39
 Full ASCII, and Code 93 barcodes. The web interface previews generated barcodes,
 downloads them as SVG, and supports printing.
 
+## Public deployment
+
+The public homelab deployment is available at
+[https://amartorells.duckdns.org/barcodes/](https://amartorells.duckdns.org/barcodes/).
+
 ## Supported symbologies
 
 | Symbology | Supported data | Notes |
