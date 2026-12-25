@@ -19,7 +19,8 @@ public final class BarcodeWebApplication {
             "/", "/static/index.html",
             "/index.html", "/static/index.html",
             "/styles.css", "/static/styles.css",
-            "/app.js", "/static/app.js"
+            "/app.js", "/static/app.js",
+            "/i18n.js", "/static/i18n.js"
     );
 
     private BarcodeWebApplication() {

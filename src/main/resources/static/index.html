@@ -7,12 +7,13 @@
     <meta name="description" content="Genera, descodifica i exporta codis de barres Code 11, Code 39 i Code 93.">
     <title>Barcode Studio — crea codis de barres</title>
     <link rel="stylesheet" href="/styles.css">
+    <script src="/i18n.js"></script>
     <script src="/app.js" defer></script>
 </head>
 <body>
 <div class="page-shell">
     <header class="topbar">
-        <a class="brand" href="/" aria-label="Barcode Studio, inici">
+        <a class="brand" href="/" data-i18n-aria="brandAria">
             <span class="brand-mark" aria-hidden="true">
                 <svg viewBox="0 0 34 34" fill="none">
                     <path d="M5 8v18M9 8v18M14 8v18M17 8v18M23 8v18M27 8v18M30 8v18"
@@ -21,57 +22,64 @@
             </span>
             <span>barcode<span class="brand-light">studio</span></span>
         </a>
-        <div class="topbar-note"><span class="status-dot"></span> Privada · Sense compte</div>
+        <div class="topbar-note"><span class="status-dot"></span> <span data-i18n="privateNote">Privada · Sense compte</span></div>
+        <label class="language-picker">
+            <span data-i18n="language">Idioma</span>
+            <select id="language-select" aria-label="Language">
+                <option value="ca" data-i18n="ca">Català</option>
+                <option value="en" data-i18n="en">English</option>
+            </select>
+        </label>
     </header>
 
     <main>
         <section class="intro">
-            <div class="eyebrow"><span class="eyebrow-icon">✳</span> CODIS CLARS. FEINA FÀCIL.</div>
-            <h1>Tot comença<br>amb una <span class="title-highlight">línia.</span></h1>
-            <p class="intro-copy">Crea codis de barres, comprova'n el contingut i exporta'ls en segons.</p>
+            <div class="eyebrow"><span class="eyebrow-icon">✳</span> <span data-i18n="eyebrow">CODIS CLARS. FEINA FÀCIL.</span></div>
+            <h1 data-i18n="heading">Tot comença amb una línia.</h1>
+            <p class="intro-copy" data-i18n="intro">Crea codis de barres, comprova'n el contingut i exporta'ls en segons.</p>
         </section>
 
-        <section class="workspace" aria-label="Eina de codis de barres">
+        <section class="workspace" data-i18n-aria="workspaceAria">
             <div class="editor-card">
                 <div class="card-heading">
                     <div>
-                        <span class="step-label">EL TEU ESPAI DE TREBALL</span>
-                        <h2>Què vols fer?</h2>
+                        <span class="step-label" data-i18n="stepWorkspace">EL TEU ESPAI DE TREBALL</span>
+                        <h2 data-i18n="whatToDo">Què vols fer?</h2>
                     </div>
                     <span class="sparkle" aria-hidden="true">✳</span>
                 </div>
 
                 <div class="mode-switch" role="group" aria-label="Mode de treball">
                     <button class="mode-button is-active" type="button" data-mode="encode" aria-pressed="true">
-                        <span aria-hidden="true">▥</span> Crear codi
+                        <span aria-hidden="true">▥</span> <span data-i18n="encode">Crear codi</span>
                     </button>
                     <button class="mode-button" type="button" data-mode="decode" aria-pressed="false">
-                        <span aria-hidden="true">⌕</span> Llegir codi
+                        <span aria-hidden="true">⌕</span> <span data-i18n="decode">Llegir codi</span>
                     </button>
                 </div>
 
                 <form id="barcode-form">
-                    <label class="field-label" for="barcode-type">FORMAT</label>
+                    <label class="field-label" for="barcode-type" data-i18n="format">FORMAT</label>
                     <div class="select-wrap">
                         <select id="barcode-type" name="type">
-                            <option value="CODE39">Code 39 · versàtil</option>
-                            <option value="CODE93">Code 93 · compacte</option>
-                            <option value="CODE11">Code 11 · numèric</option>
+                            <option value="CODE39" data-i18n-format="39">Code 39 · versàtil</option>
+                            <option value="CODE93" data-i18n-format="93">Code 93 · compacte</option>
+                            <option value="CODE11" data-i18n-format="11">Code 11 · numèric</option>
                         </select>
                         <span class="select-chevron" aria-hidden="true">⌄</span>
                     </div>
-                    <p class="format-hint" id="format-hint">Ideal per a etiquetes, inventari i ús general.</p>
+                    <p class="format-hint" id="format-hint" data-i18n="format39Hint">Ideal per a etiquetes, inventari i ús general.</p>
 
                     <div class="input-label-row">
-                        <label class="field-label" id="input-label" for="barcode-input">EL TEU TEXT</label>
+                        <label class="field-label" id="input-label" for="barcode-input" data-i18n="inputText">EL TEU TEXT</label>
                         <span class="character-count" id="character-count">0 / 2048</span>
                     </div>
                     <textarea id="barcode-input" name="value" maxlength="2048"
-                              placeholder="Escriu alguna cosa interessant..." required></textarea>
-                    <p class="input-hint" id="input-hint">ASCII fins a 127 caràcters. Les minúscules també funcionen.</p>
+                              data-i18n-placeholder="placeholderText" required></textarea>
+                    <p class="input-hint" id="input-hint" data-i18n="inputHintAscii">ASCII fins a 127 caràcters. Les minúscules també funcionen.</p>
 
                     <button class="primary-button" id="submit-button" type="submit">
-                        <span id="submit-label">Genera el meu codi</span>
+                        <span id="submit-label" data-i18n="submitEncode">Genera el meu codi</span>
                         <span class="button-arrow" aria-hidden="true">↗</span>
                     </button>
                     <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
@@ -79,24 +87,24 @@
 
                 <div class="privacy-note">
                     <span aria-hidden="true">◈</span>
-                    <span>El text es processa en aquest servidor i no es desa ni s'envia a serveis externs.</span>
+                    <span data-i18n="privacy">El text es processa en aquest servidor i no es desa ni s'envia a serveis externs.</span>
                 </div>
             </div>
 
             <div class="preview-card">
                 <div class="preview-heading">
                     <div>
-                        <span class="step-label">PREVISUALITZACIÓ</span>
-                        <h2 id="preview-title">Ja té bona pinta.</h2>
+                        <span class="step-label" data-i18n="previewStep">PREVISUALITZACIÓ</span>
+                        <h2 id="preview-title" data-i18n="previewGood">Ja té bona pinta.</h2>
                     </div>
-                    <span class="live-badge"><span></span> EN DIRECTE</span>
+                    <span class="live-badge"><span></span> <span data-i18n="live">EN DIRECTE</span></span>
                 </div>
 
                 <div class="barcode-stage" id="barcode-stage">
                     <div class="empty-preview">
                         <div class="empty-icon" aria-hidden="true">▥</div>
-                        <p>El teu codi apareixerà aquí</p>
-                        <span>Escriu un text i prem «Genera el meu codi»</span>
+                        <p data-i18n="emptyEncodeTitle">El teu codi apareixerà aquí</p>
+                        <span data-i18n="emptyEncodeHint">Escriu un text i prem «Genera el meu codi»</span>
                     </div>
                 </div>
 
@@ -117,10 +125,10 @@
 
                 <div class="preview-actions">
                     <button class="secondary-button" id="download-button" type="button" disabled>
-                        <span aria-hidden="true">↓</span> Descarrega SVG
+                        <span aria-hidden="true">↓</span> <span data-i18n="downloadSvg">Descarrega SVG</span>
                     </button>
                     <button class="secondary-button" id="print-button" type="button" disabled>
-                        <span aria-hidden="true">▤</span> Imprimeix
+                        <span aria-hidden="true">▤</span> <span data-i18n="print">Imprimeix</span>
                     </button>
                 </div>
                 <div class="preview-footer">
@@ -131,7 +139,7 @@
         </section>
 
         <section class="format-strip" aria-label="Formats disponibles">
-            <span class="strip-label">TRIA EL TEU FORMAT</span>
+            <span class="strip-label" data-i18n="formatsStrip">TRIA EL TEU FORMAT</span>
             <span class="format-pill"><b>39</b> Code 39 <small>versàtil</small></span>
             <span class="format-pill"><b>93</b> Code 93 <small>compacte</small></span>
             <span class="format-pill"><b>11</b> Code 11 <small>numèric</small></span>

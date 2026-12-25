@@ -16,11 +16,12 @@ const printButton = document.querySelector("#print-button");
 const copyButton = document.querySelector("#copy-button");
 const copyDecodedButton = document.querySelector("#copy-decoded-button");
 const modeButtons = [...document.querySelectorAll("[data-mode]")];
+const languageSelect = document.querySelector("#language-select");
 
 const formatDescriptions = {
-    CODE39: "Ideal per a etiquetes, inventari i ús general.",
-    CODE93: "Més compacte, amb comprovació interna de dades.",
-    CODE11: "Pensat per a identificadors numèrics i guions."
+    CODE39: "format39Hint",
+    CODE93: "format93Hint",
+    CODE11: "format11Hint"
 };
 
 let mode = "encode";
@@ -42,13 +43,9 @@ function resetResults() {
     icon.setAttribute("aria-hidden", "true");
     icon.textContent = "▥";
     const title = document.createElement("p");
-    title.textContent = mode === "encode"
-        ? "El teu codi apareixerà aquí"
-        : "El text descodificat apareixerà aquí";
+    title.textContent = window.i18n.t(mode === "encode" ? "emptyEncodeTitle" : "emptyDecodeTitle");
     const hint = document.createElement("span");
-    hint.textContent = mode === "encode"
-        ? "Escriu un text i prem «Genera el meu codi»"
-        : "Enganxa un patró de barres i prem «Descodifica el patró»";
+    hint.textContent = window.i18n.t(mode === "encode" ? "emptyEncodeHint" : "emptyDecodeHint");
     empty.append(icon, title, hint);
     stage.replaceChildren(empty);
 }
@@ -61,20 +58,16 @@ function updateMode(nextMode) {
         button.classList.toggle("is-active", active);
         button.setAttribute("aria-pressed", String(active));
     });
-    inputLabel.textContent = isEncoding ? "EL TEU TEXT" : "PATRÓ DEL CODI";
+    inputLabel.textContent = window.i18n.t(isEncoding ? "inputText" : "patternText");
     input.name = isEncoding ? "value" : "pattern";
-    input.placeholder = isEncoding
-        ? "Escriu alguna cosa interessant..."
-        : "Enganxa aquí el patró: barres █ i espais";
+    input.placeholder = window.i18n.t(isEncoding ? "placeholderText" : "placeholderPattern");
     inputHint.textContent = isEncoding
         ? typeSelect.value === "CODE11"
-            ? "Per a un codi complet, inclou els asteriscs d'inici i final: *12345*."
-            : "ASCII fins a 127 caràcters. Les minúscules també funcionen."
-        : "Enganxa la seqüència de barres i espais generada per aquest format.";
-    submitLabel.textContent = isEncoding ? "Genera el meu codi" : "Descodifica el patró";
-    document.querySelector("#preview-title").textContent = isEncoding
-        ? "Ja té bona pinta."
-        : "Què hi diu?";
+            ? window.i18n.t("inputHintCode11")
+            : window.i18n.t("inputHintAscii")
+        : window.i18n.t("inputHintDecode");
+    submitLabel.textContent = window.i18n.t(isEncoding ? "submitEncode" : "submitDecode");
+    document.querySelector("#preview-title").textContent = window.i18n.t(isEncoding ? "previewGood" : "previewDecode");
     resetResults();
     formMessage.textContent = "";
     updateCount();
@@ -178,7 +171,7 @@ async function submitForm(event) {
             body: data
         });
         const result = await response.json();
-        if (!response.ok) throw new Error(result.error || "No s'ha pogut processar la petició.");
+        if (!response.ok) throw new Error(result.error || "Request failed");
         if (isEncoding) {
             renderBarcode(result.pattern, result.value);
         } else {
@@ -188,7 +181,7 @@ async function submitForm(event) {
     } catch (error) {
         formMessage.textContent = error instanceof Error
             ? error.message
-            : "No s'ha pogut connectar amb l'aplicació.";
+            : "Could not connect to the application.";
     } finally {
         submitButton.disabled = false;
     }
@@ -197,7 +190,7 @@ async function submitForm(event) {
 async function copyText(value, button, originalLabel) {
     try {
         await navigator.clipboard.writeText(value);
-        button.textContent = "Copiat!";
+        button.textContent = window.i18n.t("copied");
         window.setTimeout(() => { button.textContent = originalLabel; }, 1400);
     } catch {
         formMessage.textContent = "No s'ha pogut accedir al porta-retalls.";
@@ -223,13 +216,13 @@ modeButtons.forEach((button) => {
 });
 
 typeSelect.addEventListener("change", () => {
-    formatHint.textContent = formatDescriptions[typeSelect.value];
+    formatHint.textContent = window.i18n.t(formatDescriptions[typeSelect.value]);
     resetResults();
     formMessage.textContent = "";
     if (mode === "encode") {
         inputHint.textContent = typeSelect.value === "CODE11"
-            ? "Per a un codi complet, inclou els asteriscs d'inici i final: *12345*."
-            : "ASCII fins a 127 caràcters. Les minúscules també funcionen.";
+            ? window.i18n.t("inputHintCode11")
+            : window.i18n.t("inputHintAscii");
     }
 });
 
@@ -240,6 +233,16 @@ printButton.addEventListener("click", () => window.print());
 copyButton.addEventListener("click", () => copyText(currentPattern, copyButton, "Copia el patró"));
 copyDecodedButton.addEventListener("click", () =>
     copyText(currentValue, copyDecodedButton, "Copia el text"));
+
+if (languageSelect) {
+    languageSelect.value = window.i18n.getLanguage();
+    languageSelect.addEventListener("change", () => window.i18n.setLanguage(languageSelect.value));
+    document.addEventListener("languagechange", () => {
+        languageSelect.value = window.i18n.getLanguage();
+        formatHint.textContent = window.i18n.t(formatDescriptions[typeSelect.value]);
+        updateMode(mode);
+    });
+}
 
 input.value = "HELLO WORLD";
 updateCount();

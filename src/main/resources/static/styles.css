@@ -89,6 +89,31 @@ button {
     font-weight: 550;
 }
 
+.language-picker {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #475569;
+    font-size: 12px;
+    font-weight: 650;
+}
+
+.language-picker select {
+    height: 34px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    background: #ffffff;
+    color: #17212b;
+    padding: 0 28px 0 10px;
+    font: inherit;
+    outline: none;
+}
+
+.language-picker select:focus-visible {
+    border-color: #35a57d;
+    box-shadow: 0 0 0 3px rgba(53, 165, 125, .18);
+}
+
 .status-dot,
 .live-badge span {
     width: 7px;
@@ -387,20 +412,26 @@ textarea::placeholder {
 .live-badge {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
+    align-self: flex-start;
+    white-space: nowrap;
+    line-height: 1;
     gap: 6px;
-    margin-top: 5px;
-    padding: 6px 8px;
-    color: #50806d;
-    background: #edf7f1;
-    border-radius: 5px;
-    font-size: 8px;
+    margin: 0;
+    padding: 7px 9px;
+    color: #276b52;
+    background: #dff4e8;
+    border: 1px solid #badfc9;
+    border-radius: 999px;
+    font-size: 9px;
     font-weight: 750;
     letter-spacing: .8px;
 }
 
 .live-badge span {
-    width: 5px;
-    height: 5px;
+    width: 6px;
+    height: 6px;
+    flex: 0 0 6px;
 }
 
 .barcode-stage {
