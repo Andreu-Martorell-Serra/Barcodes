@@ -114,8 +114,7 @@ button {
     box-shadow: 0 0 0 3px rgba(53, 165, 125, .18);
 }
 
-.status-dot,
-.live-badge span {
+.status-dot {
     width: 7px;
     height: 7px;
     display: inline-block;
@@ -415,10 +414,11 @@ textarea::placeholder {
     justify-content: center;
     align-self: flex-start;
     white-space: nowrap;
-    line-height: 1;
+    min-height: 22px;
+    line-height: 1.2;
     gap: 6px;
     margin: 0;
-    padding: 7px 9px;
+    padding: 5px 9px;
     color: #276b52;
     background: #dff4e8;
     border: 1px solid #badfc9;
@@ -428,10 +428,18 @@ textarea::placeholder {
     letter-spacing: .8px;
 }
 
-.live-badge span {
+.live-badge .live-dot {
     width: 6px;
     height: 6px;
     flex: 0 0 6px;
+    display: inline-block;
+    background: #45ac81;
+    border-radius: 50%;
+}
+
+.live-badge .live-text {
+    display: inline-flex;
+    align-items: center;
 }
 
 .barcode-stage {

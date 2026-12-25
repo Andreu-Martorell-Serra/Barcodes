@@ -132,7 +132,7 @@ function renderBarcode(pattern, value) {
     currentPattern = pattern;
     currentValue = value;
     stage.replaceChildren(createBarcodeSvg(pattern, value));
-    document.querySelector("#result-value").textContent = value || "(text buit)";
+    document.querySelector("#result-value").textContent = value || window.i18n.t("emptyValue");
     document.querySelector("#pattern-summary").textContent =
         `${typeSelect.options[typeSelect.selectedIndex].text.split("·")[0].trim()} · ${pattern.length} mòduls`;
     resultDetails.hidden = false;
@@ -145,7 +145,7 @@ function renderDecodedValue(value) {
     currentPattern = "";
     currentValue = value;
     stage.replaceChildren();
-    document.querySelector("#decoded-value").textContent = value || "(text buit)";
+    document.querySelector("#decoded-value").textContent = value || window.i18n.t("emptyValue");
     resultDetails.hidden = true;
     decodeResult.hidden = false;
     downloadButton.disabled = true;
@@ -171,7 +171,7 @@ async function submitForm(event) {
             body: data
         });
         const result = await response.json();
-        if (!response.ok) throw new Error(result.error || "Request failed");
+        if (!response.ok) throw new Error(result.error || window.i18n.t("requestFailed"));
         if (isEncoding) {
             renderBarcode(result.pattern, result.value);
         } else {
@@ -181,7 +181,7 @@ async function submitForm(event) {
     } catch (error) {
         formMessage.textContent = error instanceof Error
             ? error.message
-            : "Could not connect to the application.";
+            : window.i18n.t("connectionFailed");
     } finally {
         submitButton.disabled = false;
     }
@@ -193,7 +193,7 @@ async function copyText(value, button, originalLabel) {
         button.textContent = window.i18n.t("copied");
         window.setTimeout(() => { button.textContent = originalLabel; }, 1400);
     } catch {
-        formMessage.textContent = "No s'ha pogut accedir al porta-retalls.";
+        formMessage.textContent = window.i18n.t("clipboardFailed");
     }
 }
 
@@ -230,9 +230,10 @@ input.addEventListener("input", updateCount);
 form.addEventListener("submit", submitForm);
 downloadButton.addEventListener("click", downloadSvg);
 printButton.addEventListener("click", () => window.print());
-copyButton.addEventListener("click", () => copyText(currentPattern, copyButton, "Copia el patró"));
+copyButton.addEventListener("click", () =>
+    copyText(currentPattern, copyButton, window.i18n.t("copyPattern")));
 copyDecodedButton.addEventListener("click", () =>
-    copyText(currentValue, copyDecodedButton, "Copia el text"));
+    copyText(currentValue, copyDecodedButton, window.i18n.t("copyText")));
 
 if (languageSelect) {
     languageSelect.value = window.i18n.getLanguage();
