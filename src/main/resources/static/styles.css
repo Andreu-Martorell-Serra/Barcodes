@@ -91,6 +91,7 @@ button {
 
 .language-picker {
     display: inline-flex;
+    flex-shrink: 0;
     align-items: center;
     gap: 8px;
     color: #475569;
@@ -99,6 +100,9 @@ button {
 }
 
 .language-picker select {
+    width: auto;
+    min-width: max-content;
+    flex-shrink: 0;
     height: 34px;
     border: 1px solid #cbd5e1;
     border-radius: 10px;
@@ -107,6 +111,7 @@ button {
     padding: 0 28px 0 10px;
     font: inherit;
     outline: none;
+    white-space: nowrap;
 }
 
 .language-picker select:focus-visible {
@@ -705,10 +710,19 @@ textarea::placeholder {
 
     .topbar {
         height: 67px;
+        gap: 10px;
     }
 
     .topbar-note {
         font-size: 10px;
+    }
+
+    .topbar-note .status-dot {
+        display: none;
+    }
+
+    .language-picker > span {
+        display: none;
     }
 
     .intro {
